@@ -1,0 +1,167 @@
+:root {
+  --main-color: #6c5ce7;
+  --success: #00b894;
+  --bg: #f0f3f7;
+  --white: #ffffff;
+}
+body {
+  font-family: "Rounded Mplus 1c", "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+}
+header {
+  background: var(--white);
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.05);
+}
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2d3436;
+}
+.logo span {
+  color: var(--main-color);
+}
+/* Barra de Progreso */
+.stats-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.progress-bg {
+  width: 150px;
+  height: 12px;
+  background: #dfe6e9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--success);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 30px 5%;
+}
+.lesson-card {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 20px;
+  border: 3px solid #dfe6e9;
+  text-align: center;
+  transition: 0.3s;
+}
+.lesson-card:hover {
+  border-color: var(--main-color);
+  transform: translateY(-3px);
+}
+.badge {
+  background: #a29bfe;
+  color: white;
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.play-btn {
+  background: var(--main-color);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 0 #4834d4;
+}
+.play-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #4834d4;
+}
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+.options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.opt-btn {
+  padding: 15px;
+  border: 2px solid #dfe6e9;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.opt-btn:hover {
+  border-color: var(--main-color);
+  background: #f9f8ff;
+}
+/* Animación de éxito (Pop) */
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* Animación de error (Sacudida) */
+.shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+/* Mejora visual de las opciones al pasar el mouse */
+.opt-btn:active {
+  background-color: #e8e4ff;
+  transform: scale(0.98);
+}

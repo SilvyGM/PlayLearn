@@ -1,0 +1,28 @@
+{
+  "lessons": [
+    {
+      "id": 1,
+      "title": "Basic Greetings",
+      "level": "A1",
+      "points": 20,
+      "content": "learn greetings from different moments of the day.",
+      "vocabulary": ["Hello", "Good Morning", "Good Evening"]
+    },
+    {
+      "id": 2,
+      "title": "Action Verbs",
+      "level": "A1",
+      "points": 30,
+      "content": "essential verbs to describe daily actions.",
+      "vocabulary": ["Run", "Eat", "Sleep", "Read"]
+    },
+    {
+      "id": 3,
+      "title": "Colors & Shapes",
+      "level": "A1",
+      "points": 25,
+      "content": "Describe the objects that surround you.",
+      "vocabulary": ["Blue", "Square", "Yellow", "Circle"]
+    }
+  ]
+}

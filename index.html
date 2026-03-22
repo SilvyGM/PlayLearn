@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Play Learn | Aprende Inglés Jugando</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <audio
+      id="sound-success"
+      src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"
+    ></audio>
+    <audio
+      id="sound-error"
+      src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"
+    ></audio>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">Play<span>Learn</span></div>
+        <div class="stats-container">
+          <span id="xp-display">XP: 0</span>
+          <div class="progress-bg">
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="welcome-area">
+        <h1>what would you like to learn today?</h1>
+      </section>
+
+      <section id="lesson-grid" class="grid-container"></section>
+    </main>
+
+    <div id="quiz-modal" class="modal">
+      <div class="modal-content">
+        <h2 id="q-title">Fast Challenger</h2>
+        <p id="q-text">How do you say?</p>
+        <div id="q-options" class="options-stack"></div>
+        <div id="q-feedback"></div>
+      </div>
+    </div>
+
+    <script>
+      let xp = 0;
+      let lessonsData = [];
+
+      // Cargar datos
+      fetch("data.json")
+        .then((res) => res.json())
+        .then((data) => {
+          lessonsData = data.lessons;
+          renderLessons();
+        });
+
+      function renderLessons() {
+        const grid = document.getElementById("lesson-grid");
+        grid.innerHTML = lessonsData
+          .map(
+            (l) => `
+                <div class="lesson-card">
+                    <div class="badge">${l.level}</div>
+                    <h3>${l.title}</h3>
+                    <p>${l.content}</p>
+                    <button onclick="openQuiz(${l.id})" class="play-btn">Play +${l.points} XP</button>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function openQuiz(id) {
+        const lesson = lessonsData.find((l) => l.id === id);
+        const modal = document.getElementById("quiz-modal");
+        const options = document.getElementById("q-options");
+
+        const correct =
+          lesson.vocabulary[
+            Math.floor(Math.random() * lesson.vocabulary.length)
+          ];
+        const pool = [correct, "Apple", "House", "Jump"];
+        const choices = [...new Set(pool)]
+          .slice(0, 3)
+          .sort(() => Math.random() - 0.5);
+
+        document.getElementById(
+          "q-text"
+        ).innerText = `Select the correct word from the lesson "${lesson.title}":`;
+        options.innerHTML = choices
+          .map(
+            (c) => `
+                <button class="opt-btn" onclick="check('${c}', '${correct}', ${lesson.points})">${c}</button>
+            `
+          )
+          .join("");
+
+        modal.style.display = "flex";
+      }
+
+      function check(choice, correct, points) {
+        const feedback = document.getElementById("q-feedback");
+        if (choice === correct) {
+          feedback.innerHTML = "✨ ¡Excellent! ✨";
+          updateXP(points);
+          setTimeout(() => {
+            document.getElementById("quiz-modal").style.display = "none";
+            feedback.innerText = "";
+          }, 1000);
+        } else {
+          feedback.innerHTML = "❌ Try again";
+        }
+      }
+
+      function updateXP(amount) {
+        xp += amount;
+        document.getElementById("xp-display").innerText = `XP: ${xp}`;
+        const progress = Math.min((xp / 200) * 100, 100); // Meta de 200 XP
+        document.getElementById("progress-bar").style.width = progress + "%";
+      }
+    </script>
+  </body>
+</html>
